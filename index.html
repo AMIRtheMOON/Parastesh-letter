@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e6">
+  <title>Christmas Letter 2027</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+    :root{
+      --paper:#f5f0e6; --ink:#242321; --red:#c94c45; --green:#66866d;
+      --blue:#668ba6; --yellow:#e4bd59; --muted:#77736c;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; color:var(--ink); font-family:"Vazirmatn",Tahoma,sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, #e8d9c7 0 1px, transparent 2px),
+        radial-gradient(circle at 85% 78%, #d7dfd4 0 1px, transparent 2px),
+        var(--paper);
+      background-size:34px 34px, 42px 42px, auto;
+      display:flex; align-items:center; justify-content:center; padding:28px 16px;
+      overflow-x:hidden;
+    }
+    .wrap{width:min(720px,100%); text-align:center; position:relative}
+    .eyebrow{font-size:11px; letter-spacing:4px; direction:ltr; color:var(--muted); margin-bottom:13px}
+    h1{font-size:clamp(23px,5vw,34px); font-weight:400; margin:0 0 8px; letter-spacing:-.6px}
+    .subtitle{font-size:13px;color:var(--muted);margin:0 0 34px}
+    .stage{position:relative; min-height:285px; display:flex; justify-content:center; align-items:center}
+    .envelope-button{border:0;background:none;padding:0;cursor:pointer;position:relative; width:min(340px,78vw);height:220px;transition:transform .25s ease}
+    .envelope-button:hover{transform:translateY(-5px) rotate(-1deg)}
+    .envelope{position:absolute;inset:30px 0 0;background:#e8dfd0;border:1px solid #d5c9b8;border-radius:4px;box-shadow:0 16px 35px #493b281b;overflow:hidden}
+    .envelope:before,.envelope:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+    .envelope:before{left:0;border-width:0 0 145px 170px;border-color:transparent transparent #ded2c1 transparent}
+    .envelope:after{right:0;border-width:145px 0 0 170px;border-color:transparent transparent transparent #e3d8c8}
+    .flap{position:absolute;top:30px;left:0;width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-top:112px solid #d7c9b7;transform-origin:top;transition:transform .75s ease;z-index:3;filter:drop-shadow(0 2px 1px #8e7c6520)}
+    .seal{position:absolute;z-index:4;top:112px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 3px 8px #0002}
+    .envelope-label{position:absolute;z-index:2;bottom:18px;left:0;right:0;font-size:10px;letter-spacing:3px;direction:ltr;color:#827665}
+    .cat{position:absolute;width:92px;height:90px;right:calc(50% - 205px);bottom:17px;z-index:5;transform:rotate(5deg)}
+    .cat svg{width:100%;height:100%;overflow:visible}
+    .hint{font-size:12px;color:var(--muted);margin-top:5px}
+    .spark{position:absolute;font-size:18px;opacity:.85}
+    .s1{top:25px;right:18%;color:var(--yellow)} .s2{top:80px;left:14%;color:var(--blue)}
+    .s3{bottom:24px;left:22%;color:var(--red)} .s4{top:15px;left:34%;color:var(--green);font-size:12px}
+    .letter-shell{display:none;text-align:right;max-width:620px;margin:0 auto;background:#fffdf8;border:1px solid #e8dfd2;padding:clamp(24px,6vw,48px);box-shadow:0 18px 50px #44341d12;position:relative;animation:rise .65s ease both}
+    .letter-shell:before{content:"";position:absolute;inset:9px;border:1px solid #eee6d9;pointer-events:none}
+    .letter-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;color:var(--muted);font-size:10px;letter-spacing:2px;direction:ltr}
+    .letter-mark{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:13px 0 var(--red),26px 0 var(--yellow)}
+    .letter-text{white-space:pre-wrap;line-height:2.25;font-size:14px;font-weight:300;position:relative;z-index:1}
+    .letter-text .salute{font-weight:600;color:var(--red)}
+    .signature{margin-top:30px;font-size:14px;font-weight:500}
+    .back{display:inline-block;margin-top:24px;border:1px solid #d9d0c3;background:transparent;padding:9px 18px;border-radius:2px;color:var(--muted);font:inherit;font-size:11px;cursor:pointer}
+    .footer{margin-top:28px;font-size:10px;color:#999187;direction:ltr;letter-spacing:2px}
+    .share-btn{margin-top:14px;border:1px solid #d9d0c3;background:#fffaf1;padding:9px 16px;border-radius:2px;color:#766f65;font:inherit;font-size:11px;cursor:pointer}
+    .share-btn:hover{border-color:var(--green);color:#4f7058}
+    .share-note{min-height:18px;font-size:10px;color:var(--green);margin-top:6px}
+    .open .flap{transform:rotateX(180deg);z-index:0}
+    .open .seal{opacity:0;transition:opacity .2s}
+    .hidden{display:none!important}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:480px){
+      .cat{right:calc(50% - 175px);width:76px}
+      .stage{min-height:260px}
+      .letter-text{font-size:13px;line-height:2.15}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">A SMALL CHRISTMAS NOTE · 2027</div>
+    <h1>Merry Christmas</h1>
+    <p class="subtitle">a little something for you...</p>
+
+    <section class="stage" id="stage">
+      <span class="spark s1">✳</span><span class="spark s2">✦</span>
+      <span class="spark s3">✧</span><span class="spark s4">✳</span>
+      <button class="envelope-button" id="openBtn" aria-label="باز کردن نامه">
+        <div class="envelope">
+          <div class="envelope-label">OPEN WHEN YOU'RE READY</div>
+        </div>
+        <div class="flap"></div>
+        <div class="seal">✳</div>
+      </button>
+      <div class="cat" aria-hidden="true">
+        <svg viewBox="0 0 100 95" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 35 L18 9 Q17 4 22 8 L42 23 Q53 19 64 24 L81 9 Q86 5 85 12 L81 39 Q89 52 83 68 Q75 88 49 87 Q23 86 16 68 Q10 51 22 35Z" fill="#d5c5ae" stroke="#766b5d" stroke-width="2"/>
+          <path d="M23 18 L37 28 L25 34Z M77 18 L66 29 L77 34Z" fill="#c98783"/>
+          <path d="M32 52 Q37 48 41 52 M60 52 Q65 48 69 52" fill="none" stroke="#393631" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M47 61 Q50 65 54 61" fill="none" stroke="#9d6660" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50 57 L47 59 L53 59Z" fill="#b87978"/>
+          <path d="M17 59 L4 56 M18 65 L5 67 M82 59 L95 56 M82 65 L95 67" stroke="#766b5d" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M22 77 Q7 84 11 69" fill="none" stroke="#d5c5ae" stroke-width="8" stroke-linecap="round"/>
+          <path d="M22 77 Q7 84 11 69" fill="none" stroke="#766b5d" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="43" cy="52" r="1.5" fill="#393631"/><circle cx="65" cy="52" r="1.5" fill="#393631"/>
+        </svg>
+      </div>
+    </section>
+    <p class="hint" id="hint">برای باز کردن نامه، روی پاکت بزن</p>
+
+    <article class="letter-shell" id="letter">
+      <div class="letter-top"><span>DECEMBER 25, 2027</span><span class="letter-mark"></span></div>
+      <div class="letter-text" id="letterText"></div>
+      <div class="signature" id="signature"></div>
+      <button class="back" id="backBtn">برگشت به پاکت</button>
+    </article>
+    <div class="footer">MADE WITH A LITTLE WARMTH & MUSIC</div>
+    <button class="share-btn" id="shareBtn">کپی لینک اختصاصی نامه</button>
+    <div class="share-note" id="shareNote" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const defaultLetter = `پرستش جان
+
+دوست عزیز و مهربانم، اول از همه می‌خواستم برات آرزوی بهترین‌ها رو در سال جدید میلادی داشته باشم، چون لایق بهترین‌ها هستی. مطمئنم قراره امسال بترکونی؛ شوخی نمی‌کنم، تو واقعاً اراده اینو داری که از پس هر کاری که می‌خوای بربیای.
+
+و بعد از اون می‌خوام ازت تشکر کنم بابت چند چیز؛ برای اینکه هر روز با من هم‌صحبت می‌شی، بابت اینکه اتفاقات روزمره‌ت رو با جزئیات تعریف می‌کنی و در آخر برای اینکه واسم این همه آهنگ جذاب می‌فرستی ازت ممنونم.
+اینکه یه آهنگ گوش می‌دی و بعد تصمیم می‌گیری که واسه من بفرستیش خیلی برام ارزشمنده، پس لطفاً این کار رو برای همیشه انجام بده.
+
+واقعاً آدم مهربون و بامزه‌ای هستی. با اینکه حتی بهم نزدیک نیستیم، اما همین حضورت می‌تونه حال‌وهوای یه روز معمولی‌مو عوض کنه.
+
+درسته که مدت زیادی نیست که همو می‌شناسیم، اما خوشحالم که باهات آشنا شدم و خوشحالم که می‌تونم بخشی از روزمرگی‌هات رو بشنوم. امیدوارم همیشه به اندازه‌ای که به بقیه حس خوب می‌دی، خودت هم اتفاق‌های خوب و آدم‌های مهربون دور و برت داشته باشی.
+
+از طرف امیر`;
+
+    const params = new URLSearchParams(location.hash.slice(1));
+    let letter = defaultLetter;
+    if (params.get("letter")) {
+      try { letter = decodeURIComponent(escape(atob(params.get("letter")))); } catch(e) {}
+    }
+    const openBtn = document.getElementById("openBtn");
+    const stage = document.getElementById("stage");
+    const letterBox = document.getElementById("letter");
+    const hint = document.getElementById("hint");
+    const textNode = document.getElementById("letterText");
+    const signature = document.getElementById("signature");
+
+    function showLetter(){
+      stage.classList.add("open");
+      setTimeout(() => {
+        stage.classList.add("hidden");
+        hint.classList.add("hidden");
+        textNode.textContent = letter.replace(/\nاز طرف امیر$/, "");
+        signature.textContent = "از طرف امیر";
+        letterBox.style.display = "block";
+        window.scrollTo({top:0,behavior:"smooth"});
+      }, 520);
+    }
+    openBtn.addEventListener("click", showLetter);
+    document.getElementById("backBtn").addEventListener("click", () => {
+      letterBox.style.display = "none";
+      stage.classList.remove("hidden","open");
+      hint.classList.remove("hidden");
+    });
+
+    // A link with the letter stored in its URL fragment can be shared directly.
+    // The fragment is not sent to the web server, but anyone with the link can read it.
+    const shareData = btoa(unescape(encodeURIComponent(defaultLetter)));
+    const shareLink = location.href.split("#")[0] + "#letter=" + encodeURIComponent(shareData);
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(shareLink);
+        document.getElementById("shareNote").textContent = "لینک نامه کپی شد؛ حالا می‌تونی براش بفرستیش ♡";
+      } catch(e) {
+        document.getElementById("shareNote").textContent = "برای کپی لینک، آدرس زیر را از نوار مرورگر کپی کن: " + shareLink;
+      }
+    });
+  </script>
+</body>
+</html>
